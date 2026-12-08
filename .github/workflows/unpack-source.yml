@@ -1,0 +1,30 @@
+
+name: Unpack DSP source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source
+        run: |
+          mkdir -p /tmp/dsp-source
+          unzip -q DSP_Source_1.0.92_ROOT.zip -d /tmp/dsp-source
+          cp -a /tmp/dsp-source/. .
+          rm -f DSP_Source_1.0.92_ROOT.zip
+
+      - name: Commit source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add unpacked DSP source"
+          git push
+          
