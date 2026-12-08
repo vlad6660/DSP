@@ -1,0 +1,4 @@
+Списки слов ru.txt.gz, uk.txt.gz, en.txt.gz — самые частые слова русского, украинского и английского
+из wordfreq 3.1 (Robyn Speer и др., https://github.com/rspeer/wordfreq), лицензия данных CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Изменения: оставлены только слова из букв, без повторов.
+Используются плеером, чтобы отличить транслит (korol_i_shut) от английского и вернуть названию кириллицу.

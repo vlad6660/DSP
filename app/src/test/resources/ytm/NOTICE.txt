@@ -1,0 +1,3 @@
+Тестовые данные для YtmParseTest.
+yma_* — из тестов ytmusicapi (MIT License, (c) 2026 sigma67, https://github.com/sigma67/ytmusicapi).
+live_* — записанные ответы music.youtube.com (ноябрь 2026).

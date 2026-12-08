@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- обновление приложения из «О программе»: установщик Android спросит «Обновить?» -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <!-- выдаётся вручную через adb/root: видеть аудиосессии всех приложений (как RootlessJamesDSP) -->
+    <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions"/>
+    <queries>
+        <package android:name="com.syu.ms" />
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.APP_MUSIC"/></intent>
+        <package android:name="com.spotify.music"/><package android:name="ru.yandex.music"/><package android:name="com.vkontakte.android"/>
+        <package android:name="com.google.android.apps.youtube.music"/><package android:name="com.google.android.youtube"/><package android:name="deezer.android.app"/>
+        <package android:name="com.soundcloud.android"/><package android:name="com.apple.android.music"/><package android:name="com.aspiro.tidal"/>
+        <package android:name="com.zvooq.openplay"/><package android:name="com.maxmpz.audioplayer"/><package android:name="com.aimp.player"/>
+        <package android:name="ru.mts.music.android"/><package android:name="com.uma.musicvk"/><package android:name="org.telegram.messenger"/>
+        <package android:name="com.miui.securitycenter"/><package android:name="com.samsung.android.lool"/><package android:name="com.huawei.systemmanager"/>
+        <package android:name="com.coloros.safecenter"/><package android:name="moe.shizuku.privileged.api"/><package android:name="com.vivo.permissionmanager"/>
+    </queries>
+    <application
+        android:enableOnBackInvokedCallback="true"
+        android:label="DSP"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/CsTheme"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="audio/*"/>
+            </intent-filter>
+            <!-- QR-код пульта на магнитоле: камера телефона открывает приложение сразу (сайт подтверждает подпись: /.well-known/assetlinks.json);
+                 нет приложения или оно старое — откроется страница dsp-car.vercel.app/pult.html со ссылкой на загрузку -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="dsp-car.vercel.app" android:pathPrefix="/pult"/>
+            </intent-filter>
+            <!-- кнопка «Открыть в приложении» на той странице (если камера открыла её в браузере) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="dspcar" android:host="pult"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".EngineService" android:exported="false"
+            android:foregroundServiceType="mediaProjection|mediaPlayback"/>
+        <receiver android:name=".SessionReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.action.OPEN_AUDIO_EFFECT_CONTROL_SESSION"/>
+                <action android:name="android.media.action.CLOSE_AUDIO_EFFECT_CONTROL_SESSION"/>
+            </intent-filter>
+        </receiver>
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false" android:enabled="true" android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+        <!-- встроенный ADB: код сопряжения из уведомления (только своё приложение) -->
+        <receiver android:name=".AdbCodeReceiver" android:exported="false"/>
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <!-- зажигание у магнитол: FYT, GLSX, MTCD (доходят не на всех прошивках) -->
+                <action android:name="com.fyt.boot.ACCON"/>
+                <action android:name="com.glsx.boot.ACCON"/>
+                <action android:name="com.cayboy.action.ACC_ON"/>
+                <action android:name="com.carboy.action.ACC_ON"/>
+                <!-- сторож сна (WakeWatch, через Shizuku) -->
+                <action android:name="app.carsound.WAKE"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

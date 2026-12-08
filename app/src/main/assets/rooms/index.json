@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "Наборы комнат-импульсов. Файлы качаются по нажатию прямо с сайтов авторов, на их условиях. Список обновляется с сайта: https://dsp-car.vercel.app/rooms/index.json",
+  "packs": [
+    {
+      "id": "voxengo",
+      "name": "Voxengo IM Reverbs",
+      "about": "35 залов и пространств: Musikvereinsaal, Scala Milan, церковь, пещера, паркинг, комнаты для барабанов. Стерео, 44,1 кГц.",
+      "url": "https://www.voxengo.com/files/impulses/IMreverbs.zip",
+      "page": "https://www.voxengo.com/impulses/",
+      "license": "© Aleksey Vaneev (Voxengo). Бесплатно для любых целей, включая коммерческие. Распространять копии — только целиком, без изменений и бесплатно (приложение не распространяет: качает с сайта Voxengo).",
+      "skip": ["Direct Cabinet"],
+      "mb": 7,
+      "count": 35
+    },
+    {
+      "id": "mit",
+      "name": "MIT — реальные помещения",
+      "about": "271 настоящее место из повседневной жизни: спальни, кухни, офисы, магазины, улицы, машины, лес. Моно, 32 кГц. Traer & McDermott, PNAS 2016.",
+      "url": "https://mcdermottlab.mit.edu/Reverb/IRMAudio/Audio.zip",
+      "page": "https://mcdermottlab.mit.edu/Reverb/IR_Survey.html",
+      "license": "Исследовательская база MIT (J. Traer, J. H. McDermott). Качается с сайта MIT.",
+      "mb": 12,
+      "count": 271
+    },
+    {
+      "id": "jdsp",
+      "name": "JamesDSP — объём для наушников",
+      "about": "Импульсы из JamesDSP: «вынос звука из головы» (Crossfeed), два варианта Surround и Church. Истинное стерео (4 канала), 48 кГц.",
+      "files": [
+        "https://raw.githubusercontent.com/ThePBone/RootlessJamesDSP/master/app/src/main/assets/Convolver/CorredHRTF_Crossfeed.wav",
+        "https://raw.githubusercontent.com/ThePBone/RootlessJamesDSP/master/app/src/main/assets/Convolver/CorredHRTF_Surround1.wav",
+        "https://raw.githubusercontent.com/ThePBone/RootlessJamesDSP/master/app/src/main/assets/Convolver/CorredHRTF_Surround2.wav",
+        "https://raw.githubusercontent.com/ThePBone/RootlessJamesDSP/master/app/src/main/assets/Convolver/Church.wav"
+      ],
+      "page": "https://github.com/ThePBone/RootlessJamesDSP",
+      "license": "Из проекта RootlessJamesDSP (GPL-3.0). Качается с GitHub.",
+      "mb": 8,
+      "count": 4
+    }
+  ]
+}

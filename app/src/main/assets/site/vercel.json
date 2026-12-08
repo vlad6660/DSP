@@ -1,0 +1,16 @@
+{
+  "headers": [
+    { "source": "/sw.js", "headers": [ { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }, { "key": "Service-Worker-Allowed", "value": "/" } ] },
+    { "source": "/cars.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/chan.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/mech.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/mode.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/eqsafe.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/clipcalc.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/DSP.apk", "headers": [ { "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/vnd.android.package-archive" } ] },
+    { "source": "/index.html", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+    { "source": "/manifest.webmanifest", "headers": [ { "key": "Content-Type", "value": "application/manifest+json" } ] },
+    { "source": "/(.*)", "headers": [ { "key": "Permissions-Policy", "value": "microphone=(self), fullscreen=(self)" } ] }
+  ]
+}
